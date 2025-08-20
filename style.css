@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,400;0,500;0,700;0,800;1,100;1,200;1,600;1,700;1,800&display=swap');
+:root {
+    --border: 1px solid #dce1e4;
+    --box-shadow: 5px 5px 15px rgb(193, 200, 211), -5px -5px 15px #fff;
+    --gradient: linear-gradient(-45deg, #d000f7, #24bae3);
+    --gradient-2: linear-gradient(90deg, skyblue, gold);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins';
+    margin: 0;
+    font-size: 15px;
+    color: #3c3e41;
+    background-color: #eaecee;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    padding: 10px;
+    width: calc(100% - 20px);
+    display: grid;
+    grid-template-columns: 30% 70%;
+    border-bottom: var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    background-color: #dce1e4;
+}
+
+header .logo img {
+    height: 50px;
+}
+
+header ul {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+header ul li {
+    padding: 0 30px;
+}
+
+.container {
+    width: 1200px;
+    max-width: 90%;
+    margin: 150px auto 0;
+    border-bottom: var(--border);
+}
+
+.container .banner {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    padding-bottom: 50px;
+}
+
+.banner .content {
+    text-align: justify;
+    padding-right: 50px;
+}
+
+.banner .content h1 {
+    font-size: 5em;
+}
+
+.gradient {
+    display: inline-block;
+    background-image: linear-gradient(-45deg, #d000f7, #24bae3);
+    background-image: linear-gradient(90deg, skyblue, gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.job::before {
+    content: attr(job-data);
+    display: inline-flex;
+    max-width: 0;
+    overflow: hidden;
+    animation: effectText 1s linear infinite alternate, changeText 4s linear infinite;
+}
+
+@keyframes effectText {
+    from {
+        max-width: 0;
+    }
+    to {
+        max-width: 500px;
+    }
+}
+
+@keyframes changeText {
+    from {
+        content: attr(job-data);
+    }
+    to {
+        content: attr(job-data2);
+    }
+}
+
+.find {
+    margin-top: 50px;
+}
+
+.find ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+
+.find ul li {
+    width: 50px;
+    height: 50px;
+    box-shadow: var(--box-shadow);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+}
+
+.find ul li:hover {
+    color: #fff;
+    background-image: var(--gradient);
+}
+
+.banner .avatar img {
+    width: 90%;
+}
+
+.banner .avatar {
+    text-align: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+}
+
+.banner .avatar::before {
+    position: absolute;
+    width: 90%;
+    height: 80%;
+    box-shadow: var(--box-shadow);
+    content: '';
+    z-index: -1;
+    bottom: 0;
+}
+
+.title {
+    text-align: center;
+    padding-top: 100px;
+    font-size: xx-large;
+    font-weight: bold;
+}
+
+.listSkill {
+    border-bottom: var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding-bottom: 50px;
+    margin-top: 50px;
+}
+
+.listSkill .item .evaluate {
+    height: 20px;
+    width: 100%;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 20px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.listSkill .item .evaluate::before {
+    position: absolute;
+    width: var(--points);
+    border-radius: 10px;
+    height: 100%;
+    background-image: var(--gradient);
+    content: '';
+}
+
+.projectList {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 50px;
+    padding-bottom: 50px;
+}
+
+.projectList .item {
+    text-align: center;
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.projectList .item .name {
+    font-weight: bold;
+}
+
+.projectList .item img {
+    width: 90%;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+#contact {
+    padding-bottom: 50px;
+}
+
+.contact {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact li {
+    width: 50px;
+    height: 50px;
+    box-shadow: var(--box-shadow);
+    border-radius: 10px;
+    margin-right: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact li:hover {
+    color: azure;
+    background-image: var(--gradient);
+}
